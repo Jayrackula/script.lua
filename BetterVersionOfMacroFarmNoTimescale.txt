@@ -1,4 +1,4 @@
-_G.PrivateCode = "" -- Private server link code; works only on PC
+G.PrivateCode = "" -- Private server link code; works only on PC
 _G.ClaimRewards = true -- Claims lobby rewards after matches
 _G.AutoPickups = true -- Collects event pickups/tokens in match
 _G.AutoSkip = false -- Automatically votes to skip waves
@@ -33,6 +33,10 @@ TDS:Ready()
 TDS:Place("Trapper", -2.5540294647216797, 242.99998474121094, 226.75608825683594)
 
 -- [ Wave 1 ] --
+game:GetService("ReplicatedStorage").Network.fflags["RE:ask"]:FireServer("consumables.disabled")
+game:GetService("ReplicatedStorage").RemoteEvent:FireServer("Consumables", "Equip", "Barricade", "11C56875-EDE0-455C-9B2B-D8D698204D91")
+game:GetService("ReplicatedStorage").RemoteEvent:FireServer("Consumables", "Consume", "Barricade", {direction = Vector3.new(-0.6758766174316406, -0.7216686606407166, -0.1496163308620453), pathName = 1, pathToEnd = 96.9320068359375, position = Vector3.new(0, 243.125, 249.928466796875)})
+game:GetService("ReplicatedStorage").RemoteEvent:FireServer("Consumables", "Unequip", "11C56875-EDE0-455C-9B2B-D8D698204D91")
 TDS:Upgrade(1)
 
 -- [ Wave 2 ] --
@@ -166,9 +170,6 @@ TDS:Ability(5, "Shock Barrier", {pathDistance = 3.821563528211612, pathName = "1
 TDS:Ability(6, "Shock Barrier", {pathDistance = 8.407745469187844, pathName = "1"})
 TDS:Ability(7, "Shock Barrier", {pathDistance = 12.90795911902375, pathName = "1"})
 TDS:VoteSkip(37)
-
--- [ Wave 39 ] --
-TDS:Ability(9, "Hologram Tower", {towerPosition = Vector3.new(-7.705746173858643, 245.99295043945312, 168.2549285888672), towerToClone = 3}, true)
 
 -- [ Wave 40 ] --
 TDS:Ability(9, "Hologram Tower", {towerPosition = Vector3.new(-7.705746173858643, 245.99295043945312, 168.2549285888672), towerToClone = 3}, true)
