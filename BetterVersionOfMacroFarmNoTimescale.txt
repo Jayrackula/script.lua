@@ -7,7 +7,7 @@ _G.AutoMercenary = true -- Automatically uses Mercenary Base ability
 _G.AntiLag = false -- Reduces effects/animations to lower lag
 _G.AutoRestart = true -- Enables post-match handling; false leaves the result screen untouched
 _G.RejoinLoss = true -- On loss: true returns to lobby, false restarts and replays the saved strategy
-_G.AutoGatling = false -- Automatically uses Gatling Gun ability if equipped
+_G.AutoGatling = true -- Automatically uses Gatling Gun ability if equipped
 _G.TimeScale = false -- Enables the time scale settings below
 _G.AutoGatlingSettings = {beta_dps = true, beta_wave_reload = true, gui_hidden = true, rainbow_bullet_lines = true, show_bullet_lines = true}
 -- [[ WEBHOOK SETTINGS ]]
