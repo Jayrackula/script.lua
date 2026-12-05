@@ -1,245 +1,280 @@
-G.PrivateCode = "" -- Private server link code; works only on PC
-_G.ClaimRewards = true -- Claims lobby rewards after matches
-_G.AutoPickups = true -- Collects event pickups/tokens in match
-_G.AutoSkip = false -- Automatically votes to skip waves
-_G.AutoDJ = true -- Automatically manages DJ Booth support
-_G.AutoMercenary = true -- Automatically uses Mercenary Base ability
-_G.AntiLag = false -- Reduces effects/animations to lower lag
-_G.AutoRestart = true -- Enables post-match handling; false leaves the result screen untouched
-_G.RejoinLoss = true -- On loss: true returns to lobby, false restarts and replays the saved strategy
-_G.AutoGatling = true -- Automatically uses Gatling Gun ability if equipped
-_G.TimeScale = false -- Enables the time scale settings below
-_G.AutoGatlingSettings = {beta_dps = true, beta_wave_reload = true, gui_hidden = true, rainbow_bullet_lines = true, show_bullet_lines = true}
--- [[ WEBHOOK SETTINGS ]]
-_G.SendWebhook = false -- Sends match result notifications to webhook
-_G.Webhook = "YOUR-WEBHOOK-URL-HERE" -- Discord webhook URL
+_G.AutoGatling = true
+_G.AutoReady = false
+_G.AutoRejoin = true
+_G.AutoRestart = true
+_G.AutoSkip = false
+_G.ClaimRewards = true
+_G.AutoGatlingSettings = {beta_dps = true, beta_wave_reload = true, max_multi_targets = 1}
 
-shared.SpaceHubDirectMacroStarting = true
 local TDS = shared.TDSTable
 if not TDS or not TDS.LibraryReady then
     TDS = loadstring(game:HttpGet("https://f.spacehub.wtf/TDS/Loader.lua"))()
 end
 
-TDS:Loadout("Trapper", "Gatling Gun", "DJ Booth", "EvolvedMechaBase", "Hacker")
-TDS:Mode("Fallen")
-TDS:GameInfo("Lay By", {"HiddenEnemies","Quarantine","ExplodingEnemies","Limitation","Committed","Fog","Glass"})
-
-if _G.TimeScale then
-    TDS:UnlockTimeScale()
-    TDS:TimeScale(2)
-end
-
+TDS:Mode("Hardcore")
+TDS:GameInfo("Wretched Front", {})
+TDS:VoteSkip(1, 18)
 TDS:Ready()
-TDS:Place("Trapper", -2.5540294647216797, 242.99998474121094, 226.75608825683594)
+
+TDS:Place("Farm", -10.434549331665039, 1.3529225587844849, 37.06144332885742)
+TDS:Place("Farm", -10.434547424316406, 1.4408621788024902, 33.52144241333008)
+TDS:Place("Farm", -10.434547424316406, 1.5049281120300293, 29.981441497802734)
+TDS:Place("Farm", -10.434547424316406, 1.5456979274749756, 26.44144058227539)
 
 -- [ Wave 1 ] --
-game:GetService("ReplicatedStorage").Network.fflags["RE:ask"]:FireServer("consumables.disabled")
-game:GetService("ReplicatedStorage").RemoteEvent:FireServer("Consumables", "Equip", "Barricade", "11C56875-EDE0-455C-9B2B-D8D698204D91")
-game:GetService("ReplicatedStorage").RemoteEvent:FireServer("Consumables", "Consume", "Barricade", {direction = Vector3.new(-0.6758766174316406, -0.7216686606407166, -0.1496163308620453), pathName = 1, pathToEnd = 96.9320068359375, position = Vector3.new(0, 243.125, 249.928466796875)})
-game:GetService("ReplicatedStorage").RemoteEvent:FireServer("Consumables", "Unequip", "11C56875-EDE0-455C-9B2B-D8D698204D91")
-TDS:Upgrade(1)
+TDS:Upgrade(4)
+TDS:Place("Farm", -13.70508098602295, 1.5743944644927979, 27.796140670776367)
+TDS:Upgrade(5)
 
 -- [ Wave 2 ] --
-TDS:VoteSkip(2)
+TDS:Upgrade(3)
+TDS:Place("Farm", -13.70508098602295, 1.5409834384918213, 31.336139678955078)
+TDS:Upgrade(6)
 
 -- [ Wave 3 ] --
-TDS:VoteSkip(3)
+TDS:Place("Farm", -13.70508098602295, 1.4045504331588745, 34.87614059448242)
+TDS:Upgrade(7)
+TDS:Upgrade(2)
 TDS:Upgrade(1)
 
 -- [ Wave 4 ] --
-TDS:VoteSkip(4)
-TDS:Place("Trapper", -2.5540285110473633, 243.12127685546875, 223.71609497070312)
+TDS:Place("Engineer", 9.233885765075684, 1.3137447834014893, 22.6607666015625)
+TDS:Upgrade(8)
+TDS:Place("Farm", -16.770811080932617, 1.515146017074585, 29.566139221191406)
+TDS:Upgrade(9)
 
 -- [ Wave 5 ] --
-TDS:Upgrade(2)
-TDS:VoteSkip(5)
+TDS:Place("Farm", -16.770809173583984, 1.5062706470489502, 33.10614013671875)
+TDS:Upgrade(10)
+TDS:Place("Farm", -16.770793914794922, 1.4908642768859863, 26.02611541748047)
+TDS:Upgrade(11)
 
 -- [ Wave 6 ] --
-TDS:Upgrade(2)
+TDS:Upgrade(11)
+TDS:Upgrade(9)
+TDS:Upgrade(5)
 
 -- [ Wave 7 ] --
-TDS:VoteSkip(7)
-TDS:SetOption(2, "Trap", "Landmine")
+TDS:Place("Engineer", 6.193885803222656, 1.3470513820648193, 22.6607666015625)
+TDS:Upgrade(12)
+TDS:Upgrade(12)
+TDS:Upgrade(8)
 
 -- [ Wave 8 ] --
-TDS:VoteSkip(8)
+TDS:Upgrade(4)
+TDS:Upgrade(3)
+TDS:Upgrade(6)
+TDS:Upgrade(10)
 
 -- [ Wave 9 ] --
-TDS:VoteSkip(9)
-TDS:Place("Gatling Gun", -4.875237464904785, 245.86314392089844, 172.15443420410156)
+TDS:Upgrade(1)
+TDS:Upgrade(7)
+TDS:Upgrade(2)
 
 -- [ Wave 10 ] --
-TDS:Place("DJ Booth", -4.702134132385254, 243, 175.86976623535156)
+TDS:Upgrade(4)
+TDS:Upgrade(3)
+TDS:Upgrade(2)
 
 -- [ Wave 11 ] --
-TDS:Upgrade(4)
-TDS:SetOption(4, "Track", "Green")
-TDS:Upgrade(4)
-TDS:Upgrade(4)
+TDS:Upgrade(1)
+TDS:Upgrade(7)
+TDS:Upgrade(6)
 
 -- [ Wave 12 ] --
-TDS:Upgrade(3)
+TDS:Upgrade(5)
+TDS:Upgrade(11)
+TDS:Upgrade(9)
+TDS:Upgrade(10)
+TDS:Place("Engineer", 7.713885307312012, 1.0860291719436646, 20.02804946899414)
+TDS:Upgrade(13)
+
+-- [ Wave 13 ] --
+TDS:Upgrade(13)
+TDS:Place("Engineer", 4.673885345458984, 1.213287591934204, 20.02804946899414)
+TDS:Upgrade(14)
+TDS:Upgrade(14)
+TDS:Place("Engineer", 3.153885841369629, 1.3770657777786255, 22.6607666015625)
+TDS:Upgrade(15)
+TDS:Upgrade(15)
+TDS:Place("Engineer", 10.753889083862305, 0.9767311811447144, 20.028053283691406)
+TDS:Upgrade(16)
+TDS:Upgrade(16)
 
 -- [ Wave 14 ] --
-TDS:Upgrade(3)
+TDS:Place("Gatling Gun", 9.037751197814941, 3.0477101802825928, -1.5439033508300781)
+
+-- [ Wave 15 ] --
+TDS:Upgrade(4)
+TDS:Upgrade(4)
 
 -- [ Wave 16 ] --
-TDS:Upgrade(4)
+TDS:Upgrade(5)
+TDS:Upgrade(5)
+TDS:Upgrade(11)
+
+-- [ Wave 17 ] --
+TDS:Upgrade(11)
+TDS:Upgrade(9)
 
 -- [ Wave 18 ] --
-TDS:Upgrade(4)
+TDS:Upgrade(9)
+TDS:Upgrade(6)
+TDS:Upgrade(17)
 
 -- [ Wave 19 ] --
+TDS:Upgrade(17)
+TDS:Upgrade(6)
 TDS:Upgrade(3)
+
+-- [ Wave 20 ] --
+TDS:Upgrade(3)
+TDS:Upgrade(10)
+TDS:Upgrade(10)
+TDS:Upgrade(7)
 
 -- [ Wave 21 ] --
-TDS:Upgrade(3)
+TDS:Upgrade(7)
+TDS:Upgrade(2)
+TDS:Upgrade(2)
+TDS:Upgrade(1)
+TDS:Upgrade(1)
+
+-- [ Wave 22 ] --
+TDS:Sell(8, 22)
+TDS:Sell(12, 22)
+TDS:Sell(13, 22)
+TDS:Sell(14, 22)
+TDS:Sell(15, 22)
+TDS:Sell(16, 22)
+
+TDS:Place("Engineer", -7.047817230224609, -0.09505027532577515, -12.508441925048828)
+TDS:Upgrade(18)
+TDS:Upgrade(18)
+TDS:Place("Engineer", -4.251192092895508, 0.011700570583343506, -11.222543716430664)
+TDS:Upgrade(19)
+TDS:Upgrade(19)
+TDS:Place("Engineer", -1.5393359661102295, 0.10656881332397461, -9.93391227722168)
+TDS:Upgrade(20)
+TDS:Upgrade(20)
+TDS:Place("Engineer", 1.2692577838897705, 0.19830968976020813, -8.770553588867188)
+TDS:Upgrade(21)
+TDS:Upgrade(21)
+TDS:Place("Engineer", -1.9198989868164062, -0.00008674897253513336, -6.9161696434021)
+TDS:Upgrade(22)
+TDS:Upgrade(22)
+TDS:Upgrade(22)
+TDS:Place("Engineer", -4.670012950897217, -0.1003410816192627, -8.211597442626953)
+TDS:Upgrade(23)
+TDS:Upgrade(23)
+TDS:Upgrade(23)
+TDS:Upgrade(18)
+TDS:Upgrade(19)
+TDS:Upgrade(20)
+
+-- [ Wave 23 ] --
+TDS:Upgrade(21)
+TDS:Upgrade(18)
+TDS:Upgrade(18)
 
 -- [ Wave 24 ] --
-TDS:Upgrade(3)
+TDS:Upgrade(19)
+TDS:Upgrade(19)
+TDS:Upgrade(20)
+
+-- [ Wave 25 ] --
+TDS:Upgrade(20)
+TDS:Upgrade(23)
+
+-- [ Wave 26 ] --
+TDS:Upgrade(23)
+TDS:Upgrade(22)
+TDS:Upgrade(22)
+
+-- [ Wave 27 ] --
+TDS:Upgrade(21)
+TDS:Upgrade(21)
 
 -- [ Wave 28 ] --
-TDS:Upgrade(2)
-TDS:Upgrade(2)
-TDS:SetOption(2, "Trap", "Bear Traps")
+TDS:Upgrade(17)
+TDS:Place("Hacker", -3.996540069580078, 0.9724535942077637, -29.18486785888672)
+TDS:Upgrade(24)
+TDS:Upgrade(24)
+TDS:Upgrade(24)
 
 -- [ Wave 29 ] --
-TDS:VoteSkip(29)
-TDS:Upgrade(3)
+TDS:Upgrade(24)
 
 -- [ Wave 30 ] --
-TDS:Place("EvolvedMechaBase", 5.067079544067383, 243, 175.8654327392578)
-TDS:Upgrade(5)
-TDS:Upgrade(5)
-TDS:Upgrade(5)
-TDS:Upgrade(5)
-TDS:Upgrade(5)
+TDS:Place("EvolvedMechaBase", 9.804100036621094, 0.575299084186554, -17.5872745513916)
+TDS:Upgrade(25)
+TDS:Upgrade(25)
+TDS:Upgrade(25)
+TDS:Upgrade(25, 1)
 
 -- [ Wave 31 ] --
-TDS:Upgrade(5)
+TDS:Upgrade(25, 1)
+TDS:Place("EvolvedMechaBase", -0.4273991584777832, 0.7717288136482239, -24.301706314086914)
+TDS:Upgrade(26)
+TDS:Upgrade(26)
 
 -- [ Wave 32 ] --
-TDS:Place("EvolvedMechaBase", 3.094856023788452, 243, 167.04319763183594)
-TDS:Upgrade(6)
-TDS:Upgrade(6)
-TDS:Upgrade(6)
-TDS:Upgrade(6)
-TDS:Upgrade(6)
+TDS:Upgrade(26)
 
 -- [ Wave 33 ] --
-TDS:Ability(5, "Shock Barrier", {pathDistance = 6.207641528841217, pathName = "1"})
-TDS:Ability(6, "Shock Barrier", {pathDistance = 12.088561956950905, pathName = "1"})
-TDS:Upgrade(6)
-TDS:Place("EvolvedMechaBase", -4.918281555175781, 243, 162.5789337158203)
+TDS:Upgrade(26, 2)
+TDS:Upgrade(26, 2)
+TDS:Place("EvolvedMechaBase", 1.055864691734314, 0.39130091667175293, -15.387950897216797)
+TDS:Upgrade(27)
+TDS:Upgrade(27)
+TDS:Upgrade(27)
 
 -- [ Wave 34 ] --
-TDS:Upgrade(7)
-TDS:Upgrade(7)
-TDS:Upgrade(7)
-TDS:Upgrade(7)
-TDS:Upgrade(7)
+TDS:Upgrade(27, 2)
+TDS:Upgrade(27, 2)
 
 -- [ Wave 35 ] --
-TDS:Upgrade(7)
-TDS:Place("Hacker", 2.531968116760254, 242.99998474121094, 276.9491882324219)
-TDS:Upgrade(8)
-TDS:Upgrade(8)
-TDS:Upgrade(8)
-TDS:Upgrade(8)
+TDS:Upgrade(17)
 
 -- [ Wave 36 ] --
-TDS:Upgrade(8, 2)
-TDS:Place("Hacker", 2.6269893646240234, 242.99996948242188, 234.09857177734375)
-TDS:Upgrade(9)
-TDS:Upgrade(9)
-TDS:Upgrade(9)
-TDS:Upgrade(9)
-TDS:Upgrade(9, 2)
-TDS:Upgrade(1)
-TDS:Upgrade(1)
-TDS:SetOption(1, "Trap", "Landmine")
+TDS:Upgrade(17)
 
 -- [ Wave 37 ] --
-TDS:Place("Trapper", -2.5540294647216797, 242.99998474121094, 229.79608154296875)
-TDS:Upgrade(10)
-TDS:Upgrade(10)
-TDS:Upgrade(10)
-TDS:Upgrade(10)
-TDS:SetOption(10, "Trap", "Landmine")
-TDS:Ability(5, "Shock Barrier", {pathDistance = 3.821563528211612, pathName = "1"})
-TDS:Ability(6, "Shock Barrier", {pathDistance = 8.407745469187844, pathName = "1"})
-TDS:Ability(7, "Shock Barrier", {pathDistance = 12.90795911902375, pathName = "1"})
-TDS:VoteSkip(37)
+TDS:Upgrade(17)
+TDS:Upgrade(24)
+
+-- [ Wave 38 ] --
+TDS:Place("Hacker", 8.69556713104248, 0.475893497467041, -11.003751754760742)
+TDS:Upgrade(28)
+TDS:Upgrade(28)
+TDS:Upgrade(28)
+TDS:Upgrade(28)
+TDS:Upgrade(28, 2)
+TDS:Ability(28, "Hologram Tower", {towerToClone = 17, towerPosition = Vector3.new(12.537398, 3.638657, 4.337911)}, true)
+
+-- [ Wave 39 ] --
+TDS:Upgrade(18)
+TDS:Upgrade(19)
+TDS:Upgrade(20)
 
 -- [ Wave 40 ] --
-TDS:Ability(9, "Hologram Tower", {towerPosition = Vector3.new(-7.705746173858643, 245.99295043945312, 168.2549285888672), towerToClone = 3}, true)
-TDS:Ability(5, "Bliss of Finality")
-TDS:Ability(6, "Bliss of Finality")
-TDS:SetOption(4, "Track", "Red")
-TDS:Ability(6, "Bliss of Finality")
-TDS:Ability(7, "Bliss of Finality")
-TDS:Ability(6, "Bliss of Finality")
-TDS:Ability(7, "Bliss of Finality")
-TDS:Ability(6, "Bliss of Finality")
-TDS:Ability(7, "Bliss of Finality")
-TDS:Ability(6, "Bliss of Finality")
-TDS:Ability(7, "Bliss of Finality")
-TDS:Ability(6, "Bliss of Finality")
-TDS:Ability(7, "Bliss of Finality")
-TDS:Ability(6, "Bliss of Finality")
-TDS:Ability(7, "Bliss of Finality")
-TDS:Ability(6, "Bliss of Finality")
-TDS:Ability(7, "Bliss of Finality")
-TDS:Ability(6, "Bliss of Finality")
-TDS:Ability(7, "Bliss of Finality")
-TDS:Ability(6, "Bliss of Finality")
-TDS:Ability(7, "Bliss of Finality")
-TDS:Ability(6, "Bliss of Finality")
-TDS:Ability(7, "Bliss of Finality")
-TDS:Ability(6, "Bliss of Finality")
-TDS:Ability(7, "Bliss of Finality")
-TDS:Ability(6, "Bliss of Finality")
-TDS:Ability(7, "Bliss of Finality")
-TDS:Ability(6, "Bliss of Finality")
-TDS:Ability(7, "Bliss of Finality")
-TDS:Ability(6, "Bliss of Finality")
-TDS:Ability(7, "Bliss of Finality")
-TDS:Ability(6, "Bliss of Finality")
-TDS:Ability(7, "Bliss of Finality")
-TDS:Ability(6, "Bliss of Finality")
-TDS:Ability(7, "Bliss of Finality")
-TDS:Ability(6, "Bliss of Finality")
-TDS:Ability(7, "Bliss of Finality")
-TDS:Ability(6, "Bliss of Finality")
-TDS:Ability(7, "Bliss of Finality")
-TDS:Ability(6, "Bliss of Finality")
-TDS:Ability(7, "Bliss of Finality")
-TDS:Ability(6, "Bliss of Finality")
-TDS:Ability(7, "Bliss of Finality")
-TDS:Ability(6, "Bliss of Finality")
-TDS:Ability(7, "Bliss of Finality")
-TDS:Ability(6, "Bliss of Finality")
-TDS:Ability(7, "Bliss of Finality")
-TDS:Ability(6, "Bliss of Finality")
-TDS:Ability(7, "Bliss of Finality")
-TDS:Ability(6, "Bliss of Finality")
-TDS:Ability(7, "Bliss of Finality")
-TDS:Ability(6, "Bliss of Finality")
-TDS:Ability(7, "Bliss of Finality")
-TDS:Ability(6, "Bliss of Finality")
-TDS:Ability(7, "Bliss of Finality")
-TDS:Ability(6, "Bliss of Finality")
-TDS:Ability(7, "Bliss of Finality")
-TDS:Ability(6, "Bliss of Finality")
-TDS:Ability(7, "Bliss of Finality")
-TDS:Ability(6, "Bliss of Finality")
-TDS:Ability(7, "Bliss of Finality")
-TDS:Ability(6, "Bliss of Finality")
-TDS:Ability(7, "Bliss of Finality")
-TDS:Ability(6, "Bliss of Finality")
-TDS:Ability(7, "Bliss of Finality")
-TDS:Ability(6, "Bliss of Finality")
-TDS:Ability(7, "Bliss of Finality")
+TDS:Upgrade(21)
+TDS:Upgrade(23)
+TDS:Upgrade(22)
 
+-- [ Wave 41 ] --
+TDS:Upgrade(27, 2)
+TDS:Upgrade(25, 1)
+TDS:Upgrade(26, 2)
+
+-- [ Wave 45 ] --
+TDS:Sell(28, 45)
+TDS:Place("Hacker", 8.849228858947754, 0.4793761968612671, -10.914605140686035)
+TDS:Upgrade(29)
+TDS:Upgrade(29)
+TDS:Upgrade(29)
+TDS:Upgrade(29)
+TDS:Upgrade(29, 2)
+TDS:Ability(29, "Hologram Tower", {towerToClone = 17, towerPosition = Vector3.new(12.537398, 3.638657, 4.337911)}, true)
 
 -- [[ END OF STRATEGY ]]
