@@ -1,280 +1,276 @@
+_G.AutoChain = true
 _G.AutoGatling = true
+_G.AutoPickups = false
 _G.AutoReady = false
 _G.AutoRejoin = true
 _G.AutoRestart = true
 _G.AutoSkip = false
-_G.ClaimRewards = true
-_G.AutoGatlingSettings = {beta_dps = true, beta_wave_reload = true, max_multi_targets = 1}
+_G.GUISnow = true
+_G.AutoGatlingSettings = {gui_hidden = true, rainbow_bullet_lines = true, rainbow_esp = true, show_bullet_lines = true, target_esp = true}
 
+shared.SpaceHubDirectMacroStarting = true
 local TDS = shared.TDSTable
 if not TDS or not TDS.LibraryReady then
     TDS = loadstring(game:HttpGet("https://f.spacehub.wtf/TDS/Loader.lua"))()
 end
 
-TDS:Mode("Hardcore")
-TDS:GameInfo("Wretched Front", {})
-TDS:VoteSkip(1, 18)
+TDS:Loadout("Golden Pyromancer", "DJ Booth", "Gatling Gun", "EvolvedKingpin", "Electroshocker")
+TDS:Mode("Winter")
+TDS:GameInfo("Krampus Frosthold", {})
+TDS:Place("Pyromancer", -100.79814910888672, 25.200000762939453, -2.221220016479492)
+TDS:Place("Pyromancer", -108.41423797607422, 25.200000762939453, -7.7628493309021)
+TDS:SetTarget(1, "Random")
+TDS:SetTarget(1, "Farthest")
+TDS:SetTarget(1, "Farthest")
+TDS:SetTarget(2, "Random")
+TDS:SetTarget(2, "Farthest")
 TDS:Ready()
 
-TDS:Place("Farm", -10.434549331665039, 1.3529225587844849, 37.06144332885742)
-TDS:Place("Farm", -10.434547424316406, 1.4408621788024902, 33.52144241333008)
-TDS:Place("Farm", -10.434547424316406, 1.5049281120300293, 29.981441497802734)
-TDS:Place("Farm", -10.434547424316406, 1.5456979274749756, 26.44144058227539)
-
 -- [ Wave 1 ] --
-TDS:Upgrade(4)
-TDS:Place("Farm", -13.70508098602295, 1.5743944644927979, 27.796140670776367)
-TDS:Upgrade(5)
-
--- [ Wave 2 ] --
-TDS:Upgrade(3)
-TDS:Place("Farm", -13.70508098602295, 1.5409834384918213, 31.336139678955078)
-TDS:Upgrade(6)
-
--- [ Wave 3 ] --
-TDS:Place("Farm", -13.70508098602295, 1.4045504331588745, 34.87614059448242)
-TDS:Upgrade(7)
-TDS:Upgrade(2)
 TDS:Upgrade(1)
+TDS:Upgrade(2)
 
 -- [ Wave 4 ] --
-TDS:Place("Engineer", 9.233885765075684, 1.3137447834014893, 22.6607666015625)
-TDS:Upgrade(8)
-TDS:Place("Farm", -16.770811080932617, 1.515146017074585, 29.566139221191406)
-TDS:Upgrade(9)
+TDS:VoteSkip(4)
+TDS:Place("Gatling Gun", -92.06849670410156, 30.09880828857422, -24.295536041259766)
 
 -- [ Wave 5 ] --
-TDS:Place("Farm", -16.770809173583984, 1.5062706470489502, 33.10614013671875)
-TDS:Upgrade(10)
-TDS:Place("Farm", -16.770793914794922, 1.4908642768859863, 26.02611541748047)
-TDS:Upgrade(11)
+TDS:Upgrade(3)
+TDS:Upgrade(2)
 
 -- [ Wave 6 ] --
-TDS:Upgrade(11)
-TDS:Upgrade(9)
-TDS:Upgrade(5)
+TDS:Upgrade(1)
 
 -- [ Wave 7 ] --
-TDS:Place("Engineer", 6.193885803222656, 1.3470513820648193, 22.6607666015625)
-TDS:Upgrade(12)
-TDS:Upgrade(12)
-TDS:Upgrade(8)
-
--- [ Wave 8 ] --
-TDS:Upgrade(4)
 TDS:Upgrade(3)
-TDS:Upgrade(6)
-TDS:Upgrade(10)
-
--- [ Wave 9 ] --
-TDS:Upgrade(1)
-TDS:Upgrade(7)
-TDS:Upgrade(2)
 
 -- [ Wave 10 ] --
+TDS:WaitForWave(10)
+TDS:Sell(1)
+TDS:Sell(2)
+TDS:Sell(3)
+TDS:Place("Pyromancer", -102.63441467285156, 25.450620651245117, 5.782219886779785)
 TDS:Upgrade(4)
-TDS:Upgrade(3)
-TDS:Upgrade(2)
-
--- [ Wave 11 ] --
-TDS:Upgrade(1)
-TDS:Upgrade(7)
+TDS:Upgrade(4)
+TDS:SetTarget(4, "Random")
+TDS:SetTarget(4, "Farthest")
+TDS:Place("Pyromancer", -99.10466766357422, 25.30487632751465, -3.203444480895996)
+TDS:Upgrade(5)
+TDS:Upgrade(5)
+TDS:SetTarget(5, "Random")
+TDS:SetTarget(5, "Farthest")
+TDS:Place("Gatling Gun", -81.36642456054688, 33.120750427246094, -0.28513288497924805)
 TDS:Upgrade(6)
+TDS:Upgrade(6)
+TDS:Upgrade(6)
+TDS:Upgrade(5)
+TDS:Upgrade(4)
 
 -- [ Wave 12 ] --
-TDS:Upgrade(5)
-TDS:Upgrade(11)
-TDS:Upgrade(9)
-TDS:Upgrade(10)
-TDS:Place("Engineer", 7.713885307312012, 1.0860291719436646, 20.02804946899414)
-TDS:Upgrade(13)
+TDS:Upgrade(6)
 
 -- [ Wave 13 ] --
-TDS:Upgrade(13)
-TDS:Place("Engineer", 4.673885345458984, 1.213287591934204, 20.02804946899414)
-TDS:Upgrade(14)
-TDS:Upgrade(14)
-TDS:Place("Engineer", 3.153885841369629, 1.3770657777786255, 22.6607666015625)
-TDS:Upgrade(15)
-TDS:Upgrade(15)
-TDS:Place("Engineer", 10.753889083862305, 0.9767311811447144, 20.028053283691406)
-TDS:Upgrade(16)
-TDS:Upgrade(16)
-
--- [ Wave 14 ] --
-TDS:Place("Gatling Gun", 9.037751197814941, 3.0477101802825928, -1.5439033508300781)
+TDS:Place("DJ Booth", -85.8935317993164, 25.45062255859375, 5.704252243041992)
+TDS:Upgrade(7)
+TDS:Upgrade(7)
+TDS:Upgrade(7)
+TDS:SetOption(7, "Track", "Red")
 
 -- [ Wave 15 ] --
-TDS:Upgrade(4)
-TDS:Upgrade(4)
+TDS:SetOption(7, "Track", "Green")
+TDS:Upgrade(6)
 
 -- [ Wave 16 ] --
-TDS:Upgrade(5)
-TDS:Upgrade(5)
-TDS:Upgrade(11)
+TDS:SetOption(7, "Track", "Red")
+TDS:SetOption(7, "Track", "Red")
+TDS:Place("Pyromancer", -109.31336975097656, 25.274641036987305, -7.657581329345703)
+TDS:Upgrade(8)
+TDS:Upgrade(8)
+TDS:Upgrade(8)
+TDS:SetTarget(8, "Random")
 
 -- [ Wave 17 ] --
-TDS:Upgrade(11)
+TDS:SetTarget(8, "Farthest")
+TDS:SetTarget(8, "Closest")
+TDS:SetTarget(8, "Farthest")
+TDS:Place("Electroshocker", -99.8906021118164, 25.383188247680664, -6.140092849731445)
+TDS:Upgrade(9)
+TDS:Upgrade(9)
 TDS:Upgrade(9)
 
 -- [ Wave 18 ] --
-TDS:Upgrade(9)
-TDS:Upgrade(6)
+TDS:WaitForWave(18)
+TDS:Sell(4)
+TDS:Sell(5)
+TDS:Sell(6)
+TDS:Sell(7)
+TDS:Sell(8)
+TDS:Sell(9)
+TDS:Place("Gatling Gun", -81.81834411621094, 30.013961791992188, 4.388929843902588)
+TDS:Place("DJ Booth", -80.4277572631836, 25.503114700317383, 0.19462203979492188)
+TDS:Upgrade(11)
+TDS:Upgrade(11)
+TDS:Upgrade(11)
+TDS:SetOption(11, "Track", "Green")
+TDS:Upgrade(10)
+TDS:Upgrade(10)
+TDS:Upgrade(10)
+TDS:Upgrade(10)
+TDS:Upgrade(10)
+TDS:Upgrade(10)
+TDS:Place("Pyromancer", -101.33625793457031, 25.503402709960938, -4.749456405639648)
+TDS:Upgrade(12)
+TDS:Upgrade(12)
+TDS:Upgrade(12)
+TDS:Upgrade(12)
+TDS:Upgrade(12)
+TDS:SetTarget(12, "Random")
+TDS:SetTarget(12, "Farthest")
+TDS:Place("Pyromancer", -96.11536407470703, 25.503402709960938, -1.3461763858795166)
+TDS:Upgrade(13)
+TDS:Upgrade(13)
+TDS:Upgrade(13)
+TDS:Upgrade(13)
+TDS:Place("Electroshocker", -98.8638916015625, 25.503402709960938, -2.64510440826416)
+TDS:Upgrade(14)
+TDS:Upgrade(14)
+TDS:Upgrade(14)
+TDS:SetOption(11, "Track", "Red")
+TDS:Upgrade(14)
+TDS:Upgrade(14)
+TDS:Upgrade(13)
+TDS:Place("Electroshocker", -108.37706756591797, 25.50340461730957, -9.666757583618164)
+TDS:Upgrade(15)
+TDS:Upgrade(15)
+TDS:Upgrade(15)
+TDS:Upgrade(15)
+TDS:Upgrade(15)
+TDS:Place("Electroshocker", -88.87617492675781, 25.50340461730957, -18.843061447143555)
+TDS:Upgrade(16)
+TDS:Upgrade(16)
+TDS:Upgrade(16)
+TDS:Upgrade(16)
+TDS:Upgrade(16)
+TDS:Place("Electroshocker", -71.04300689697266, 25.50335121154785, -12.609050750732422)
 TDS:Upgrade(17)
+TDS:Upgrade(17)
+TDS:Upgrade(17)
+TDS:Upgrade(17)
+TDS:Upgrade(17)
+TDS:Place("Electroshocker", -57.972415924072266, 25.503276824951172, 3.9476146697998047)
+TDS:Place("Electroshocker", -78.75873565673828, 25.503398895263672, 19.787508010864258)
+TDS:Place("Electroshocker", -42.42210388183594, 25.503400802612305, 10.686946868896484)
+TDS:Upgrade(19)
+TDS:Upgrade(19)
+TDS:Upgrade(19)
+TDS:Upgrade(19)
+TDS:Upgrade(19)
+TDS:Upgrade(18)
+TDS:Upgrade(18)
+TDS:Upgrade(18)
+TDS:Upgrade(18)
+TDS:Upgrade(18)
+TDS:Upgrade(20)
+TDS:Upgrade(20)
+TDS:Upgrade(20)
+TDS:Upgrade(20)
+TDS:Upgrade(20)
+TDS:Upgrade(11)
+TDS:Upgrade(11)
 
 -- [ Wave 19 ] --
-TDS:Upgrade(17)
-TDS:Upgrade(6)
-TDS:Upgrade(3)
+TDS:Place("EvolvedKingpin", -87.07328796386719, 25.50324058532715, 1.3398323059082031)
+TDS:Upgrade(21)
+TDS:Upgrade(21)
+TDS:Upgrade(21)
+TDS:Upgrade(21, 2)
+TDS:Upgrade(21, 2)
+TDS:SetOption(21, "Unit 3", "Bouncer")
+TDS:SetOption(21, "Unit 2", "Bouncer")
+TDS:SetOption(21, "Unit 1", "Bouncer")
+TDS:Upgrade(21, 2)
+TDS:Place("EvolvedKingpin", -87.5202407836914, 25.503402709960938, -1.6314287185668945)
+TDS:Upgrade(22)
+TDS:Upgrade(22)
+TDS:Upgrade(22)
+TDS:Upgrade(22, 2)
+TDS:SetOption(22, "Unit 3", "Bouncer")
+TDS:SetOption(22, "Unit 2", "Bouncer")
+TDS:SetOption(22, "Unit 1", "Bouncer")
+TDS:Place("EvolvedKingpin", -90.13742065429688, 25.503402709960938, -3.6524906158447266)
+TDS:Place("EvolvedKingpin", -87.3083724975586, 25.503402709960938, -4.765178680419922)
+TDS:Upgrade(24)
+TDS:Upgrade(24)
+TDS:Upgrade(24)
+TDS:Upgrade(24, 2)
+TDS:SetOption(24, "Unit 3", "Bouncer")
+TDS:SetOption(24, "Unit 1", "Bouncer")
+TDS:SetOption(24, "Unit 2", "Bouncer")
+TDS:Upgrade(23)
+TDS:Upgrade(23)
+TDS:Upgrade(23)
+TDS:Upgrade(23)
+TDS:Upgrade(23)
+TDS:Upgrade(23)
+TDS:Upgrade(22, 2)
+TDS:Upgrade(22, 2)
 
 -- [ Wave 20 ] --
-TDS:Upgrade(3)
-TDS:Upgrade(10)
-TDS:Upgrade(10)
-TDS:Upgrade(7)
-
--- [ Wave 21 ] --
-TDS:Upgrade(7)
-TDS:Upgrade(2)
-TDS:Upgrade(2)
-TDS:Upgrade(1)
-TDS:Upgrade(1)
-
--- [ Wave 22 ] --
-TDS:Sell(8, 22)
-TDS:Sell(12, 22)
-TDS:Sell(13, 22)
-TDS:Sell(14, 22)
-TDS:Sell(15, 22)
-TDS:Sell(16, 22)
-
-TDS:Place("Engineer", -7.047817230224609, -0.09505027532577515, -12.508441925048828)
-TDS:Upgrade(18)
-TDS:Upgrade(18)
-TDS:Place("Engineer", -4.251192092895508, 0.011700570583343506, -11.222543716430664)
-TDS:Upgrade(19)
-TDS:Upgrade(19)
-TDS:Place("Engineer", -1.5393359661102295, 0.10656881332397461, -9.93391227722168)
-TDS:Upgrade(20)
-TDS:Upgrade(20)
-TDS:Place("Engineer", 1.2692577838897705, 0.19830968976020813, -8.770553588867188)
-TDS:Upgrade(21)
-TDS:Upgrade(21)
-TDS:Place("Engineer", -1.9198989868164062, -0.00008674897253513336, -6.9161696434021)
-TDS:Upgrade(22)
-TDS:Upgrade(22)
-TDS:Upgrade(22)
-TDS:Place("Engineer", -4.670012950897217, -0.1003410816192627, -8.211597442626953)
-TDS:Upgrade(23)
-TDS:Upgrade(23)
-TDS:Upgrade(23)
-TDS:Upgrade(18)
-TDS:Upgrade(19)
-TDS:Upgrade(20)
-
--- [ Wave 23 ] --
-TDS:Upgrade(21)
-TDS:Upgrade(18)
-TDS:Upgrade(18)
-
--- [ Wave 24 ] --
-TDS:Upgrade(19)
-TDS:Upgrade(19)
-TDS:Upgrade(20)
-
--- [ Wave 25 ] --
-TDS:Upgrade(20)
-TDS:Upgrade(23)
-
--- [ Wave 26 ] --
-TDS:Upgrade(23)
-TDS:Upgrade(22)
-TDS:Upgrade(22)
-
--- [ Wave 27 ] --
-TDS:Upgrade(21)
-TDS:Upgrade(21)
-
--- [ Wave 28 ] --
-TDS:Upgrade(17)
-TDS:Place("Hacker", -3.996540069580078, 0.9724535942077637, -29.18486785888672)
-TDS:Upgrade(24)
-TDS:Upgrade(24)
-TDS:Upgrade(24)
-
--- [ Wave 29 ] --
-TDS:Upgrade(24)
-
--- [ Wave 30 ] --
-TDS:Place("EvolvedMechaBase", 9.804100036621094, 0.575299084186554, -17.5872745513916)
+TDS:Upgrade(24, 2)
+TDS:SetTarget(23, "Random")
+TDS:SetTarget(23, "Farthest")
+TDS:Upgrade(24, 2)
+TDS:SetTarget(24, "Random")
+TDS:SetTarget(24, "Farthest")
+TDS:SetTarget(24, "Random")
+TDS:SetTarget(24, "First")
+TDS:SetTarget(24, "Last")
+TDS:SetTarget(24, "Strongest")
+TDS:Ability(23, "Bounty", {ReplicatorFolder = nil})
+TDS:Place("Pyromancer", -110.32366180419922, 25.50340461730957, -12.659330368041992)
 TDS:Upgrade(25)
 TDS:Upgrade(25)
 TDS:Upgrade(25)
-TDS:Upgrade(25, 1)
-
--- [ Wave 31 ] --
-TDS:Upgrade(25, 1)
-TDS:Place("EvolvedMechaBase", -0.4273991584777832, 0.7717288136482239, -24.301706314086914)
+TDS:Upgrade(25)
+TDS:Upgrade(25)
+TDS:SetTarget(25, "Last")
+TDS:SetTarget(25, "First")
+TDS:SetTarget(25, "Random")
+TDS:SetTarget(25, "Farthest")
+TDS:Place("Pyromancer", -63.436676025390625, 25.50323486328125, 6.297687530517578)
 TDS:Upgrade(26)
 TDS:Upgrade(26)
-
--- [ Wave 32 ] --
 TDS:Upgrade(26)
-
--- [ Wave 33 ] --
-TDS:Upgrade(26, 2)
-TDS:Upgrade(26, 2)
-TDS:Place("EvolvedMechaBase", 1.055864691734314, 0.39130091667175293, -15.387950897216797)
+TDS:Upgrade(26)
+TDS:Upgrade(26)
+TDS:SetTarget(26, "Random")
+TDS:SetTarget(26, "Farthest")
+TDS:SetTarget(26, "Farthest")
+TDS:Place("Pyromancer", -72.32281494140625, 25.503286361694336, -18.70885467529297)
 TDS:Upgrade(27)
 TDS:Upgrade(27)
 TDS:Upgrade(27)
-
--- [ Wave 34 ] --
-TDS:Upgrade(27, 2)
-TDS:Upgrade(27, 2)
-
--- [ Wave 35 ] --
-TDS:Upgrade(17)
-
--- [ Wave 36 ] --
-TDS:Upgrade(17)
-
--- [ Wave 37 ] --
-TDS:Upgrade(17)
-TDS:Upgrade(24)
-
--- [ Wave 38 ] --
-TDS:Place("Hacker", 8.69556713104248, 0.475893497467041, -11.003751754760742)
+TDS:Upgrade(27)
+TDS:Upgrade(27)
+TDS:SetTarget(27, "Random")
+TDS:SetTarget(27, "Farthest")
+TDS:Place("Pyromancer", -49.940853118896484, 25.503400802612305, 11.24555778503418)
 TDS:Upgrade(28)
 TDS:Upgrade(28)
 TDS:Upgrade(28)
 TDS:Upgrade(28)
-TDS:Upgrade(28, 2)
-TDS:Ability(28, "Hologram Tower", {towerToClone = 17, towerPosition = Vector3.new(12.537398, 3.638657, 4.337911)}, true)
-
--- [ Wave 39 ] --
-TDS:Upgrade(18)
-TDS:Upgrade(19)
-TDS:Upgrade(20)
-
--- [ Wave 40 ] --
-TDS:Upgrade(21)
-TDS:Upgrade(23)
-TDS:Upgrade(22)
-
--- [ Wave 41 ] --
-TDS:Upgrade(27, 2)
-TDS:Upgrade(25, 1)
-TDS:Upgrade(26, 2)
-
--- [ Wave 45 ] --
-TDS:Sell(28, 45)
-TDS:Place("Hacker", 8.849228858947754, 0.4793761968612671, -10.914605140686035)
+TDS:Upgrade(28)
+TDS:SetTarget(28, "Random")
+TDS:SetTarget(28, "Farthest")
+TDS:SetTarget(28, "Farthest")
+TDS:Place("Pyromancer", -51.19020080566406, 25.503402709960938, -3.0778579711914062)
 TDS:Upgrade(29)
 TDS:Upgrade(29)
 TDS:Upgrade(29)
 TDS:Upgrade(29)
-TDS:Upgrade(29, 2)
-TDS:Ability(29, "Hologram Tower", {towerToClone = 17, towerPosition = Vector3.new(12.537398, 3.638657, 4.337911)}, true)
+TDS:Upgrade(29)
+TDS:SetTarget(29, "Random")
+TDS:SetTarget(29, "Farthest")
+TDS:SetTarget(29, "Farthest")
 
 -- [[ END OF STRATEGY ]]
